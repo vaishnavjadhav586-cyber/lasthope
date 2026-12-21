@@ -9,23 +9,23 @@ int main(void)
     /* 2. PC13 as Input (MODER13 = 00) */
     GPIOC->MODER &= ~(3U << (13U * 2U));
 	
-	  GPIOC->MODER &= ~(3U << (3U * 2U));
-	  GPIOC->MODER |= (1U << (3U * 2U)); // pc3 as output
+	 // GPIOC->MODER &= ~(3U << (3U * 2U));
+	  //GPIOC->MODER |= (1U << (3U * 2U)); // pc3 as output  external led 
 
-    /* 3. PA5 as Output (MODER5 = 01) */
-   // GPIOA->MODER &= ~(3U << (5U * 2U));
-    //GPIOA->MODER |=  (1U << (5U * 2U));
+    // 3. PA5 as Output (MODER5 = 01) */
+   GPIOA->MODER &= ~(3U << (5U * 2U));
+    GPIOA->MODER |=  (1U << (5U * 2U));
 
     while (1)
     {
         if ((GPIOC->IDR & (1U << 13U)) == 0U)
         {
-            GPIOC->BSRR = (1U << 3U);            /* LED ON */
+            GPIOA->BSRR = (1U << 5U);            /* LED ON */
             for ( volatile uint32_t i = 0; i < 6200000; i++) { }
         }
         else
         {
-            GPIOC->BSRR = (1U << (3U + 16U));    /* LED OFF */
+            GPIOA->BSRR = (1U << (5U + 16U));    /* LED OFF */
         }
     }
 }
